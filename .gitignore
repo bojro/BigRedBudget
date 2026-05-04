@@ -1,0 +1,23 @@
+# Xcode generated artifacts
+BigRedBudget.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+
+# macOS
+.DS_Store
+
+# Swift Package Manager
+.build/
+Packages/
+Package.resolved
+
+# IDE
+.idea/
+.vscode/
+
+# Misc
+*.log
+*.tmp
