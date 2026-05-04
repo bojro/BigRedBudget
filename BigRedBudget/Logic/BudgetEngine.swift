@@ -36,9 +36,12 @@ enum BudgetEngine {
 
         let recent14 = transactions.filter { isWithin(days: 14, of: today, date: $0.date) }
         let projectedDailyBurn = projectedBurn(recent: recent14, today: today, fallback: dailyAllowance)
-        let daysUntilZero: Int = projectedDailyBurn > 0
-            ? Int(truncating: (balance / projectedDailyBurn) as NSDecimalNumber)
-            : daysRemaining
+        // Convert to Double for the division — Decimal arithmetic with NSDecimalNumber
+        // truncation has produced 0 in edge cases. Double is reliable here and the
+        // forecast date doesn't need exact-decimal precision.
+        let burn = (projectedDailyBurn as NSDecimalNumber).doubleValue
+        let bal = (balance as NSDecimalNumber).doubleValue
+        let daysUntilZero: Int = burn > 0.01 ? max(0, Int((bal / burn).rounded(.down))) : daysRemaining
         let projectedDepletion = cal.date(byAdding: .day, value: daysUntilZero, to: today) ?? today
 
         let confidence: ForecastConfidence = {
