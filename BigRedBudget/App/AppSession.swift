@@ -3,6 +3,32 @@ import Observation
 
 @Observable
 final class AppSession {
+    init() {
+        let args = ProcessInfo.processInfo.arguments
+        if args.contains("--persona-emma") || args.contains("--screenshot-decision") || args.contains("--screenshot-demo") {
+            quickSignIn(.emma)
+        } else if args.contains("--persona-daniel") {
+            quickSignIn(.daniel)
+        }
+        if args.contains("--screenshot-decision") {
+            self.screenshotShowDecision = true
+        }
+        if args.contains("--screenshot-demo") {
+            self.screenshotShowDemo = true
+        }
+    }
+
+    var screenshotShowDecision: Bool = false
+    var screenshotShowDemo: Bool = false
+
+    /// For screenshot capture: skip splash + picker + connecting beat.
+    private func quickSignIn(_ persona: Persona) {
+        self.currentPersona = persona
+        self.allTransactions = SeedData.transactions(for: persona)
+        recomputeAlert()
+        self.route = .dashboard
+    }
+
     var currentPersona: Persona?
     var today: Date = SeedData.demoToday {
         didSet { recomputeAlert() }

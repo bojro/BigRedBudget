@@ -35,7 +35,18 @@ struct DashboardView: View {
             DemoControlsSheet()
                 .environment(session)
         }
-        .onAppear { runEntranceAnimation() }
+        .onAppear {
+            runEntranceAnimation()
+            if session.screenshotShowDecision {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                    showDecision = true
+                }
+            } else if session.screenshotShowDemo {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                    showDemoSheet = true
+                }
+            }
+        }
     }
 
     private var floatingControls: some View {
